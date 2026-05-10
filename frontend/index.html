@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduNexus — School Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="login-page" class="page active">
+  <div class="login-bg">
+    <div class="login-orb orb1"></div>
+    <div class="login-orb orb2"></div>
+    <div class="login-orb orb3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="login-container">
+    <div class="login-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L36 12V28L20 36L4 28V12L20 4Z" stroke="currentColor" stroke-width="2"/><path d="M20 12V20M20 20L28 16M20 20L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <h1>EduNexus</h1>
+      <p>School Management System</p>
+    </div>
+    <div class="login-card">
+      <div class="login-tabs">
+        <button class="tab-btn active" data-tab="student">Student</button>
+        <button class="tab-btn" data-tab="teacher">Teacher</button>
+        <button class="tab-btn" data-tab="admin">Admin</button>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" required>
+        </div>
+        <div id="login-error" class="error-msg hidden"></div>
+        <button type="submit" class="btn-primary full-width">
+          <span>Sign In</span>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 10a1 1 0 011-1h10.586l-2.293-2.293a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H4a1 1 0 01-1-1z"/></svg>
+        </button>
+      </form>
+      <div class="demo-creds">
+        <p>Demo credentials:</p>
+        <div class="creds-grid">
+          <div class="cred-item" data-email="alice@student.com" data-pass="student123">
+            <span class="cred-role student">Student</span>
+            <span>alice@student.com</span>
+          </div>
+          <div class="cred-item" data-email="sarah@school.com" data-pass="teacher123">
+            <span class="cred-role teacher">Teacher</span>
+            <span>sarah@school.com</span>
+          </div>
+          <div class="cred-item" data-email="admin@school.com" data-pass="admin123">
+            <span class="cred-role admin">Admin</span>
+            <span>admin@school.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-page" class="page">
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon small">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L36 12V28L20 36L4 28V12L20 4Z" stroke="currentColor" stroke-width="2"/><path d="M20 12V20M20 20L28 16M20 20L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <span>EduNexus</span>
+    </div>
+    <div class="user-mini">
+      <div class="user-avatar-mini" id="sidebar-avatar">A</div>
+      <div>
+        <div class="user-name-mini" id="sidebar-name">Loading...</div>
+        <div class="user-role-mini" id="sidebar-role">—</div>
+      </div>
+    </div>
+    <nav id="sidebar-nav"></nav>
+    <button class="logout-btn" id="logout-btn">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h7a1 1 0 000-2H4V5h6a1 1 0 000-2H3zm11.293 3.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L15.586 11H9a1 1 0 010-2h6.586l-1.293-1.293a1 1 0 010-1.414z"/></svg>
+      Sign Out
+    </button>
+  </aside>
+
+  <!-- Mobile nav toggle -->
+  <button id="mobile-nav-btn">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <div id="content-area"></div>
+  </main>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/components.js"></script>
+<script src="js/student.js"></script>
+<script src="js/teacher.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
